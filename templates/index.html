@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Shortener</title>
+</head>
+<body>
+
+<h2>Simple URL Shortener</h2>
+
+<form action="/shorten" method="post">
+    <input type="text" name="url"
+           placeholder="Enter URL" required>
+    <button type="submit">Shorten</button>
+</form>
+
+<h3>History</h3>
+
+<table border="1">
+<tr>
+    <th>Short URL</th>
+    <th>Original URL</th>
+    <th>Clicks</th>
+</tr>
+
+{% for code, item in history.items() %}
+<tr>
+    <td>
+        <a href="/{{code}}">
+            http://127.0.0.1:8000/{{code}}
+        </a>
+    </td>
+    <td>{{item.url}}</td>
+    <td>{{item.clicks}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
